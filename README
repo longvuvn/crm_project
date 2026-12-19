@@ -1,0 +1,34 @@
+## Cấu trúc dự án
+
+```text
+my-project/
+├── src/
+│   ├── main.rs          # Điểm khởi chạy: nạp env, bật log, chạy server & graceful shutdown
+│   ├── config.rs        # Đọc và kiểm tra tính hợp lệ của biến môi trường
+│   ├── state.rs         # Trạng thái dùng chung giữa các luồng (Config, kết nối Redis sau này)
+│   ├── error.rs         # Chuẩn hóa mọi lỗi hệ thống sang JSON đồng nhất
+│   ├── router.rs        # Khai báo bảng định tuyến và gắn các tầng Middleware
+│   └── handlers/
+│       ├── mod.rs       # Khai báo các module handler
+│       └── health.rs    # Endpoint kiểm tra sức khỏe dịch vụ
+├── .env                 # Biến môi trường cục bộ (không đẩy lên Git)
+├── .env.example         # Biến môi trường mẫu
+├── Cargo.toml           # Khai báo thông tin dự án và danh sách thư viện
+└── Cargo.lock           # Khóa chặt phiên bản thư viện
+```
+## Thư viện sử dụng
+
+| Thư viện | Mục đích |
+|---|---|
+| `argon2` | Băm mật khẩu bằng thuật toán Argon2 (feature `getrandom` để sinh salt ngẫu nhiên) |
+| `axum` | Web framework chính: định tuyến, handler, extractor (`State`, `Json`...) |
+| `chrono` | Xử lý ngày giờ (feature `serde` để chuyển đổi sang/từ JSON) |
+| `dotenvy` | Nạp biến môi trường từ file `.env` |
+| `jsonwebtoken` | Tạo và xác thực JWT (feature `rust_crypto`: backend mã hóa thuần Rust) |
+| `serde` | Serialize/Deserialize dữ liệu (dùng `#[derive(Serialize, Deserialize)]`) |
+| `serde_json` | Làm việc với JSON (macro `json!`, kiểu `Value`) |
+| `sqlx` | Truy vấn PostgreSQL bất đồng bộ, hỗ trợ migration, TLS qua rustls |
+| `tokio` | Runtime bất đồng bộ |
+| `tower-http` | Middleware: `cors` (cho phép gọi từ domain khác), `trace` (log request/response), `fs` (phục vụ file tĩnh) |
+| `tracing` | Ghi log có cấu trúc (`info!`, `error!`...) |
+| `tracing-subscriber` | Hiển thị log ra terminal, lọc mức log qua biến `RUST_LOG` |
