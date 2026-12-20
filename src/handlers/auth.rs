@@ -46,7 +46,7 @@ pub async fn login(
     State(state): State<AppState>,
     // input form login
     Json(input) : Json<LoginInput> 
-) -> AppResult<(Json<LoginResponse>)>{
+) -> AppResult<Json<LoginResponse>>{
     // Tidy the email the same way we stored it
     let email = input.email.trim().to_lowercase();
 
