@@ -83,7 +83,7 @@ pub async fn delete_user(
     State(state): State<AppState>,
     user: AuthUser,
     Path(id): Path<i64>
-) -> AppResult<(StatusCode)>{
+) -> AppResult<StatusCode>{
     user.require_admin()?;
 
     if user.user_id == id {
