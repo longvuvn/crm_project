@@ -9,9 +9,12 @@ mod error;
 mod config;
 mod state;
 mod handlers;
-mod routes;
+mod router;
+mod auth;
 use crate::config::Config;
 use crate::state::AppState;
+use crate::router::routes;
+
 
 
 #[tokio::main]
@@ -42,6 +45,8 @@ async fn main() {
         .expect("Failed to run migrations");
 
     tracing::info!("database is ready");
+
+    auth::create_first_admin(&db, &config).await.expect("Failed to create first admin");
 
     // Create the first state with database connection and jwt_secret
     let state = AppState { db, jwt_secret: config.jwt_secret.clone()};

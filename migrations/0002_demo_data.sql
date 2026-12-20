@@ -1,11 +1,11 @@
 -- 002 seed data
 
 INSERT INTO users (name, email, password_hash, role) VALUES
-('Nguyễn Văn An',  'an@axumcrm.vn',    '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHQ$hash_an_demo',    'admin'),
+('Nguyễn Văn An',  'an@axumcrm.vn',    '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHQ$hash_an_demo',    'member'),
 ('Trần Thị Bích',  'bich@axumcrm.vn',  '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHQ$hash_bich_demo',  'member'),
 ('Lê Minh Châu',   'chau@axumcrm.vn',  '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHQ$hash_chau_demo',  'member'),
 ('Phạm Quốc Dũng', 'dung@axumcrm.vn',  '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHQ$hash_dung_demo',  'member'),
-('Võ Thu Hà',      'ha@axumcrm.vn',    '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHQ$hash_ha_demo',    'admin');
+('Võ Thu Hà',      'ha@axumcrm.vn',    '$argon2id$v=19$m=19456,t=2,p=1$c2FsdHNhbHQ$hash_ha_demo',    'member');
 
 INSERT INTO leads (name, company, email, phone, source, stage, status) VALUES
 ('Hoàng Gia Bảo',   'Bảo Long Logistics', 'bao@baolong.vn',     '0901234567', 'Website',      'New',          'Active'),
