@@ -9,6 +9,7 @@ use crate::state::AppState;
 use crate::handlers::users;
 use crate::handlers::auth;
 use crate::handlers::leads;
+use crate::handlers::deals;
 use crate::handlers::customers;
 
 
@@ -49,6 +50,11 @@ pub fn router(state: AppState) -> Router {
         // Customer Api [GET], [PUT], [DELETE] get one a customer, update customer and delete customer by id
         .route("/customer/{id}", get(customers::get_one).put(customers::update).delete(customers::delete));
 
+        // Deals Api [GET] and [POST] get all deals with search/filter and create new deal
+        .route("/deals", get(deals::get_all).post(deals::create))
+
+        // Deals Api [GET], [PUT], [DELETE] get one deal, update deal and delete deal by id
+        .route("/deals/{id}", get(deals::get_one).put(deals::update).delete(deals::delete));
 
 
     Router::new()
