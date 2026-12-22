@@ -6,7 +6,7 @@ use chrono::{DateTime, Utc};
 use serde::{Serialize,Deserialize};
 use sqlx::{AssertSqlSafe, prelude::FromRow};
 
-use crate::{auth::AuthUser, error::{AppError, AppResult, one_of, require}, handlers::SearchQuery, state::AppState};
+use crate::{auth::AuthUser, error::{AppError, AppResult, one_of, require}, handlers::{SearchQuery, customers::Customer}, state::AppState};
 
 
 #[derive(Serialize, FromRow)]
@@ -132,6 +132,45 @@ pub async fn create(
     Ok((StatusCode::CREATED, Json(lead)))
 }
 
+// [POST] api/v1/leads/{id}/convert 
+pub async fn convert(
+    State(state) : State<AppState>,
+    _user: AuthUser,
+    Path(id): Path<i64>
+) -> AppResult<(StatusCode, Json<Customer>)> {
+    
+    // Open Transaction
+    let mut tx = state.db.begin().await?;
+
+    let lead = sqlx::query_as::<_, Lead>(
+    "
+            DELETE FROM leads WHERE id = $1 RETURNING *        
+        "
+    )
+    .bind(id)
+    .fetch_optional(&mut *tx)
+    .await?
+    .ok_or(AppError::NotFound("Lead"))?;
+
+    let customer = sqlx::query_as::<_, Customer>(AssertSqlSafe(format!(
+        "
+            INSERT INTO customers(name, company, email, phone, notes)
+            VALUES ($1, $2, $3, $4 ,$5)
+            RETURNING *
+        "
+    )))
+    .bind(&lead.name)
+    .bind(&lead.company)
+    .bind(&lead.email)
+    .bind(&lead.phone)
+    .fetch_one(&mut *tx)
+    .await?;
+
+    // Commit both action
+    tx.commit().await?;
+    Ok((StatusCode::CREATED, Json(customer)))
+
+}
 
 // [PUT] api/v1/leads/{id} - to update lead by id
 pub async fn update(
