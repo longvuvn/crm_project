@@ -46,7 +46,7 @@ impl CustomerInput {
     }
 }
 
-const CUSTOMER_COLUMNS: &str = "id, name, company, email, phone, notes, created_at";
+pub const CUSTOMER_COLUMNS: &str = "id, name, company, email, phone, notes, created_at";
 
 
 
