@@ -16,6 +16,9 @@ pub mod customers;
 // deals
 pub mod deals;
 
+// activities
+pub mod activities;
+
 use serde::Deserialize;
 
 
