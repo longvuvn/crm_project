@@ -29,7 +29,7 @@ pub struct Activity {
 
 // Base query: activities + name of the user who created it.
 // Callers append WHERE / ORDER BY (always use the a. prefix).
-const SELECT_ACTIVITY: &str = "
+pub const SELECT_ACTIVITY: &str = "
     SELECT a.id, a.title, a.related_to, a.activity_type, a.due_at, a.status, a.notes,
            a.created_by, u.name AS created_by_name, a.created_at
     FROM activities a

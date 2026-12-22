@@ -12,6 +12,8 @@ use crate::handlers::leads;
 use crate::handlers::deals;
 use crate::handlers::customers;
 use crate::handlers::activities;
+use crate::handlers::dashboard;
+use crate::handlers::report;
 
 
 
@@ -65,7 +67,16 @@ pub fn router(state: AppState) -> Router {
         .route("/activities/{id}", get(activities::get_one).put(activities::update).delete(activities::delete))
 
         // Activities [PUT] when activities complete
-        .route("/activities/{id}/complete", put(activities::complete));
+        .route("/activities/{id}/complete", put(activities::complete))
+
+        // Dashboard Api [GET] summary statistics
+        .route("/dashboard", get(dashboard::summary))
+
+        // Reports Api [GET] and [POST] get all reports and create new report
+        .route("/reports", get(report::list).post(report::create))
+
+        // Reports Api [GET], [DELETE] get one report with summary and delete report by id
+        .route("/reports/{id}", get(report::get).delete(report::delete));
 
 
     Router::new()
