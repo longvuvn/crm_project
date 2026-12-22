@@ -11,6 +11,8 @@ use crate::handlers::auth;
 use crate::handlers::leads;
 use crate::handlers::deals;
 use crate::handlers::customers;
+use crate::handlers::activities;
+
 
 
 // Crate a router to handle all routes and apply middlewares
@@ -48,13 +50,22 @@ pub fn router(state: AppState) -> Router {
         .route("/customers", get(customers::get_all).post(customers::create))
         
         // Customer Api [GET], [PUT], [DELETE] get one a customer, update customer and delete customer by id
-        .route("/customer/{id}", get(customers::get_one).put(customers::update).delete(customers::delete));
+        .route("/customer/{id}", get(customers::get_one).put(customers::update).delete(customers::delete))
 
         // Deals Api [GET] and [POST] get all deals with search/filter and create new deal
         .route("/deals", get(deals::get_all).post(deals::create))
 
         // Deals Api [GET], [PUT], [DELETE] get one deal, update deal and delete deal by id
-        .route("/deals/{id}", get(deals::get_one).put(deals::update).delete(deals::delete));
+        .route("/deals/{id}", get(deals::get_one).put(deals::update).delete(deals::delete))
+
+        // Activities [GET], [POST] get all and create new a activity
+        .route("/activities", get(activities::get_all).post(activities::create))
+
+        // Activities [GET], [PUT], [DELETE] get one activity, update and delete activity by id
+        .route("/activities/{id}", get(activities::get_one).put(activities::update).delete(activities::delete))
+
+        // Activities [PUT] when activities complete
+        .route("/activities/{id}/complete", put(activities::complete));
 
 
     Router::new()
