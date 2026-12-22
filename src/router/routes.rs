@@ -8,6 +8,8 @@ use crate::handlers::health;
 use crate::state::AppState;
 use crate::handlers::users;
 use crate::handlers::auth;
+use crate::handlers::leads;
+
 
 // Crate a router to handle all routes and apply middlewares
 pub fn router(state: AppState) -> Router {
@@ -29,7 +31,13 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/me", get(auth::me).put(auth::update_me))
 
         // Auth Api [PUT] to change password
-        .route("/auth/password", put(auth::change_password));
+        .route("/auth/password", put(auth::change_password))
+
+        // Leads Api [GET] and [POST] get all leads with search and create new lead
+        .route("/leads", get(leads::get_all).post(leads::create))
+
+        // Leads Api [GET], [PUT], [DELETE] get one a lead, update lead and delete lead by id
+        .route("/leads/{id}", get(leads::get_one).put(leads::update).delete(leads::delete));
 
 
     Router::new()
