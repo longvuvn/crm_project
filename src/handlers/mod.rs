@@ -10,6 +10,9 @@ pub mod auth;
 //leaders
 pub mod leads;
 
+// customers
+pub mod customers;
+
 use serde::Deserialize;
 
 
@@ -31,6 +34,30 @@ impl SearchQuery {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Deserialize, Default)]
+pub struct Pagination {
+    pub page: Option<i64>,
+    pub limit: Option<i64>
+}
+
+impl Pagination {
+    const DEFAULT_LIMIT: i64 = 10;
+    const MAX_LIMIT: i64 = 50;
+
+    pub fn limit(&self) -> i64 {
+        self.limit.unwrap_or(Self::DEFAULT_LIMIT).clamp(1, Self::MAX_LIMIT)
+    }
+
+    pub fn offset(&self) -> i64 {
+        (self.page.unwrap_or(1).max(1) - 1) * self.limit()
+    }
+}
+
+
+
+
 
 #[cfg(test)]
 mod tests {

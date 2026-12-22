@@ -9,6 +9,7 @@ use crate::state::AppState;
 use crate::handlers::users;
 use crate::handlers::auth;
 use crate::handlers::leads;
+use crate::handlers::customers;
 
 
 // Crate a router to handle all routes and apply middlewares
@@ -37,7 +38,14 @@ pub fn router(state: AppState) -> Router {
         .route("/leads", get(leads::get_all).post(leads::create))
 
         // Leads Api [GET], [PUT], [DELETE] get one a lead, update lead and delete lead by id
-        .route("/leads/{id}", get(leads::get_one).put(leads::update).delete(leads::delete));
+        .route("/leads/{id}", get(leads::get_one).put(leads::update).delete(leads::delete))
+
+        // Customer Api [GET] and [POST] get all customers and create new customer
+        .route("/customers", get(customers::get_all).post(customers::create))
+        
+        // Leads Api [GET], [PUT], [DELETE] get one a customer, update customer and delete customer by id
+        .route("/customer/{id}", get(customers::get_one).put(customers::update).delete(customers::delete));
+
 
 
     Router::new()
