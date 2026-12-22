@@ -40,10 +40,13 @@ pub fn router(state: AppState) -> Router {
         // Leads Api [GET], [PUT], [DELETE] get one a lead, update lead and delete lead by id
         .route("/leads/{id}", get(leads::get_one).put(leads::update).delete(leads::delete))
 
+        // Leads Api [POST] convert from customer to lead
+        .route("/leads/{id}/convert", post(leads::convert))
+        
         // Customer Api [GET] and [POST] get all customers and create new customer
         .route("/customers", get(customers::get_all).post(customers::create))
         
-        // Leads Api [GET], [PUT], [DELETE] get one a customer, update customer and delete customer by id
+        // Customer Api [GET], [PUT], [DELETE] get one a customer, update customer and delete customer by id
         .route("/customer/{id}", get(customers::get_one).put(customers::update).delete(customers::delete));
 
 
