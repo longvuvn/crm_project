@@ -19,6 +19,12 @@ pub mod deals;
 // activities
 pub mod activities;
 
+//dashboard
+pub mod dashboard;
+
+// report
+pub mod report;
+
 use serde::Deserialize;
 
 
